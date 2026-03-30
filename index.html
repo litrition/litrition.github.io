@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NutriCore | Nutrition & Fitness</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        /* Base Styles & Colors mapped from the NutriCore Logo */
+        :root {
+            --primary-green: #2C5530; /* Dark green from leaves/text */
+            --accent-green: #6B8E23;  /* Lighter green */
+            --primary-pink: #EAA8A9;  /* Soft pink from the circle/text */
+            --peach: #F9B4AB;         /* Peach from the grapefruit */
+            --bg-light: #FAF9F6;      /* Off-white/cream background */
+            --text-dark: #333333;
+            --text-light: #555555;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, .logo-text {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary-green);
+        }
+
+        /* Navigation */
+        header {
+            background-color: #fff;
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo-img {
+            max-height: 80px; /* Adjust based on preference */
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            margin-left: 30px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: var(--primary-pink);
+        }
+
+        .btn {
+            background-color: var(--primary-green);
+            color: #fff !important;
+            padding: 10px 24px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background-color 0.3s, transform 0.2s;
+            display: inline-block;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-pink);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 100px 20px;
+            background: linear-gradient(135deg, var(--bg-light) 0%, #fff 100%);
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            max-width: 800px;
+            margin: 0 auto 20px auto;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto 40px auto;
+        }
+
+        /* Services Section */
+        .services-section {
+            padding: 80px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-section h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: #fff;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border-top: 4px solid var(--primary-pink);
+            transition: transform 0.3s;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .service-card h3 {
+            font-size: 1.4rem;
+            margin-top: 0;
+            color: var(--primary-green);
+        }
+
+        .service-card ul {
+            padding-left: 20px;
+            color: var(--text-light);
+            font-size: 0.95rem;
+        }
+
+        .service-card li {
+            margin-bottom: 10px;
+        }
+
+        /* Parallax Section */
+        .parallax {
+            /* The image used */
+            background-image: url('IMG_3660.jpg');
+            
+            /* Set a specific height */
+            min-height: 500px; 
+            
+            /* Create the parallax scrolling effect */
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .parallax-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(44, 85, 48, 0.4); /* Green tint overlay to make text readable */
+        }
+
+        .parallax-content {
+            position: relative;
+            z-index: 1;
+            color: white;
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(5px);
+            border-radius: 10px;
+        }
+
+        .parallax-content h2 {
+            color: white;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* About Section */
+        .about-section {
+            padding: 80px 20px;
+            background-color: #fff;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .about-section h2 {
+            font-size: 2.5rem;
+        }
+
+        .about-section p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+        }
+
+        /* Footer/Booking */
+        footer {
+            background-color: var(--primary-green);
+            color: white;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        footer h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        footer p {
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="photo_2026-03-30_19-44-25.jpg" alt="NutriCore Logo" class="logo-img">
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#about">About</a>
+            <a href="#book" class="btn">Book Appointment</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Empowering You to Live Healthy, Feel Energized, and Love Your Food</h1>
+        <p>Expert nutrition and wellness guidance tailored to your unique lifestyle, goals, and body.</p>
+        <a href="#book" class="btn" style="font-size: 1.1rem; padding: 15px 35px;">Start Your Journey</a>
+    </section>
+
+    <section id="services" class="services-section">
+        <h2>My Services</h2>
+        <div class="services-grid">
+            
+            <div class="service-card">
+                <h3>Personalized Nutrition Coaching</h3>
+                <ul>
+                    <li>60-minute session</li>
+                    <li>Assess your habits, goals, and lifestyle</li>
+                    <li>Create a customized nutrition & lifestyle plan</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Healthy Lifestyle Programs</h3>
+                <ul>
+                    <li>4-week / 8-week / 12-week packages</li>
+                    <li>Weekly check-ins and adjustments</li>
+                    <li>Focus on energy, digestion, wellness, and balanced eating</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Virtual Nutrition Support</h3>
+                <ul>
+                    <li>Online sessions from anywhere</li>
+                    <li>Flexible timing for busy schedules</li>
+                    <li>Continuous guidance and accountability</li>
+                </ul>
+            </div>
+
+            <div class="service-card">
+                <h3>Women’s Wellness Guidance</h3>
+                <ul>
+                    <li>Hormonal health focus</li>
+                    <li>Energy optimization techniques</li>
+                    <li>Sustainable weight management strategies</li>
+                </ul>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="parallax">
+        <div class="parallax-overlay"></div>
+        <div class="parallax-content">
+            <h2>Wellness is a Marathon, Not a Sprint</h2>
+            <p style="font-size: 1.2rem;">Building sustainable habits for lifelong health.</p>
+        </div>
+    </section>
+
+    <section id="about" class="about-section">
+        <h2>About Liana</h2>
+        <p>Welcome! I'm Liana, and I am passionate about helping you discover the foods and habits that make you feel your absolute best. I believe that wellness isn't about restriction; it's about empowerment. Whether you're looking to optimize your energy, manage your weight, or simply feel healthier in your daily life, I am here to provide the guidance, support, and customized strategies you need to thrive.</p>
+    </section>
+
+    <footer id="book">
+        <h2>Ready to feel your best?</h2>
+        <p>Book your initial consultation today and let's create a plan that works for you.</p>
+        <a href="mailto:contact@example.com" class="btn" style="background-color: var(--primary-pink); color: #fff;">Book an Appointment</a>
+        <p style="margin-top: 50px; font-size: 0.8rem; opacity: 0.6;">&copy; 2026 NutriCore | Nutrition & Fitness. All rights reserved.</p>
+    </footer>
+
+</body>
+</html>
